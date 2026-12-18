@@ -17,8 +17,9 @@ with a fresh context and returns a short result.
 Subagents use more tokens in total, and the parent waits until a batch finishes.
 There are no background jobs. Use them when work splits into independent parts, or
 when the output is much larger than its conclusion. A helper only knows what its
-brief says, so the parent should check its results. Tool allowlists limit what an
-agent can call. They are not a sandbox.
+brief says, so the parent should check its results. Tool allowlists limit the
+built-in and extension tools an agent can call. They are not a sandbox. Pi keeps
+MCP tools in a `--tools` allowlist unless an entry starts with `mcp__`.
 
 ## Tool surface
 
@@ -184,6 +185,9 @@ closes.
 
 Set `timeoutMs` on a single task or on each task in a parallel batch to limit its
 execution time. It must be an integer from 1 through 2147483647 milliseconds.
+Use it only as a runaway guard, at 15 minutes (900000) or more. The tool
+description and guidelines tell the model this, because short timeouts killed
+real work: implementers and reviewers often run 5 to 10 minutes.
 The timer starts after spawning, so queue time is excluded. A timeout uses the
 same termination and five-second kill grace as cancellation, keeps partial output
 in the task details, and reports a failed task with stop reason `timeout`. Tasks
@@ -205,8 +209,7 @@ process-tree test with real processes), task timeouts, empty answers, output bou
 rendering, the installer, and Pi extension loading with fake child processes. They
 make no model calls. They need
 a Pi installation: they read it from `~/.pi/agent/install`, or from `PI_CORE_DIR`
-(the `@earendil-works/pi-coding-agent` package directory). Developed against Pi 1.2
-and 1.3.
+(the `@earendil-works/pi-coding-agent` package directory). Tested with Pi 1.10.
 
 ## Status and known limitations
 

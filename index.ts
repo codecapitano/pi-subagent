@@ -499,7 +499,7 @@ async function runSingleAgent(
 const TimeoutMs = Type.Optional(Type.Integer({
 	minimum: 1,
 	maximum: 2_147_483_647,
-	description: "Execution timeout in milliseconds, excluding queue time. Omit for no timeout. No automatic retries.",
+	description: "Runaway guard only: omit it, or use 900000 (15 minutes) or more. Execution timeout in milliseconds, excluding queue time. No automatic retries.",
 }));
 
 const TaskItem = Type.Object({
@@ -522,7 +522,7 @@ function parseDepth(raw: string | undefined): number {
 }
 
 function guidelinesFor(depth: number): string[] {
-	const brief = "Give each subagent a self-contained brief: goal, scope, constraints, owned files for edits, exact acceptance commands, and the exact result to return. It cannot see this conversation.";
+	const brief = "Give each subagent a self-contained brief: goal, scope, constraints, owned files for edits, exact acceptance commands, and the exact result to return. It cannot see this conversation. Omit timeoutMs, or set 15 minutes or more as a runaway guard; shorter timeouts kill useful work.";
 	const noisy = "Redirect noisy command output to a file and read only the summary. Treat results as unverified: inspect the combined diff and check the acceptance criteria yourself before reporting success.";
 	if (depth > 0) {
 		return [

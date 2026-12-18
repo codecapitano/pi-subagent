@@ -841,11 +841,13 @@ test("guidelines are parent-oriented at depth 0 and delegation-limited at depth 
 		assert.match(guidance, /Redirect noisy command output to a file/);
 		assert.match(guidance, /unverified/);
 		assert.doesNotMatch(guidance, /cannot delegate edits/);
+		assert.match(guidance, /Omit timeoutMs, or set 15 minutes or more/);
 	});
 	await withExtension(undefined, async ({ tool }) => {
 		const guidance = tool.promptGuidelines.join("\n");
 		assert.match(guidance, /Ask the advisor once for a hard decision and the explorer for lookups\. You cannot delegate edits\./);
 		assert.doesNotMatch(guidance, /parallel call|combined diff before reporting done/);
+		assert.match(guidance, /Omit timeoutMs, or set 15 minutes or more/);
 	}, "1");
 });
 
